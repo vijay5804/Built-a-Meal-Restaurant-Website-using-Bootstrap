@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Restaurant - Bootstrap Only</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark">
+   
+
+ <style>
+  .latest{
+  background:#eee;
+  padding:80px 0;
+}
+
+.container-box{
+  background:#222;
+  color:white;
+  width:80%;
+  margin:auto;
+  padding:60px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative; 
+}
+
+.text{
+  width:60%;
+}
+
+
+.image img{
+  width:340px;
+  border-radius:12px;
+  position:absolute;
+  right: 8%;
+  height: 125%;
+  bottom: 3%;
+  top: 1%;
+ 
+        
+}
+
+
+@media(max-width:768px){
+
+  .container-box{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .text{
+    width:100%;
+  }
+
+  .image img{
+    position:static;
+    transform:none;
+    margin-top:25px;
+    width:100%;
+  }
+}
+.steps-section{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  padding:80px 10%;
+  background:#f2f2f2;
+  flex-wrap:wrap;
+}
+
+.step-card{
+  background:#eeeeee;
+  width:250px;
+  padding:40px 25px;
+  border-radius:6px;
+  position:relative;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.circle{
+  width:60px;
+  height:60px;
+  background:#ff7a00;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.step-card p{
+  color:#555;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.step-card a{
+  color:#ff7a00;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.step-card a:hover{
+  text-decoration:underline;
+}
+
+.web-resources{
+  background:#f2f2f2;
+  padding:80px 10%;
+}
+
+.resource-img{
+  position:relative;
+}
+
+.orange-circle{
+  width:320px;
+  height:320px;
+  background:#ff7a00;
+  border-radius:50%;
+  position:absolute;
+  top:40px;
+  left:40px;
+}
+
+.resource-img img{
+  width:360px;
+  position:relative;
+  z-index:2;
+}
+
+.resource-text{
+  max-width:480px;
+}
+
+.resource-text ul li{
+  margin:8px 0;
+}
+
+.contact-btn{
+  background:#ff7a00;
+  color:white;
+  border:none;
+}
+
+.contact-btn:hover{
+  background:#e66a00;
+}
+
+
+@media(max-width:768px){
+  .web-resources .container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .resource-img{
+    margin-bottom:30px;
+  }
+}
+
+.testimonials{
+  background:#efefef;
+  padding:80px 5%;
+  text-align:center;
+}
+
+.test-container{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:40px;
+}
+
+.test-card{
+  background:#222;
+  color:#ccc;
+  width:300px;
+  padding:30px;
+  border-radius:10px;
+  text-align:left;
+}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.user img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.test-card h4{
+  color:#ffffff;
+  margin:0;
+}
+.cta{
+  background:#efefef;
+  padding:80px 5%;
+}
+
+.cta-box{
+  background:#e6e6e6;
+  padding:40px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.cta-buttons{
+  display:flex;
+  gap:15px;
+}
+
+.btn1,.btn2{
+  background:#ff7a00;
+  color:white;
+  padding:15px 30px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.btn2{
+  background:#f58a00;
+}
+.footer{
+  background:#f2f2f2;
+  padding:60px 10%;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.footer-top div{
+  width:25%;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  margin-top:40px;
+}
+
+
+@media(max-width:768px){
+
+  .footer-top{
+    flex-direction:column;
+  }
+
+  .footer-top div{
+    width:100%;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+}
+ </style>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold " href="#">Meal</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="meal.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<header class="vh-100 d-flex align-items-center  text-center text-white"  
+        style="background: linear-gradient( rgba(0,0,0,0.5)), url('food.jpg'); background-size: cover;">
+    
+    <div class="container ">
+        <p class="text-uppercase small mb-2" style="letter-spacing: 2px;">Enjoy Your Healthy Delicious Meal</p>
+        <h1 class="display-1 fw-bold mb-4" style="font-family: serif;">Treat Yourself</h1>
+        <p class="lead mb-4">Another free template by <u style="color: #ff5e14;">Colorlib</u> Far far away, behind the word<br>
+mountains, far from the countries Vokalia and Consonantia, there<br>
+live the blind texts.</p>
+        <button class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold" style="background-color: #ff5e14; border: none; color: white;">
+            EXPLORE NOW
+        </button>
+    </div>
+        
+
+</header>
+<div>
+  <div>
+<section class="latest">
+  <div class="container-box">
+
+
+    <div class="text">
+      <p style="color: #ff5e14;">LATEST PRODUCT</p>
+      <h2>Poisson Blanc</h2>
+      <p>
+        Far far away, behind the word mountains, far from the countries
+        Vokalia and Consonantia, there live the blind texts. Separated they
+        live in Bookmarksgrove right at the coast of the Semantics.
+      </p>
+    </div>
+    <div class="image" >
+      <img src="development.avif" >
+    </div>
+    </div>
+
+    
+
+  </div>
+  </div></div>
+</section>
+<section class="steps-section">
+
+  <div class="step-card">
+    <div class="circle">1</div>
+    <p>
+      Separated they live in Bookmarksgrove right at the coast of the
+      Semantics, a large language ocean.
+    </p>
+    <a href="meal.html">Read more</a>
+  </div>
+
+  <div class="step-card">
+    <div class="circle">2</div>
+    <p>
+      Separated they live in Bookmarksgrove right at the coast of the
+      Semantics, a large language ocean.
+    </p>
+    <a href="meal.html">Read more</a>
+  </div>
+
+  <div class="step-card">
+    <div class="circle">3</div>
+    <p>
+      Separated they live in Bookmarksgrove right at the coast of the
+      Semantics, a large language ocean.
+    </p>
+    <a href="meal.html">Read more</a>
+  </div>
+
+  <div class="step-card">
+    <div class="circle">4</div>
+    <p>
+      Separated they live in Bookmarksgrove right at the coast of the
+      Semantics, a large language ocean.
+    </p>
+    <a href="meal.html">Read more</a>
+  </div>
+
+</section>
+<section class="web-resources">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap">
+
+    <div class="resource-img">
+      <div class="orange-circle"></div>
+      <img src="person_png_1.png" alt="person">
+    </div>
+
+    <div class="resource-text">
+      <h2>Web Resources</h2>
+      <p>
+        Far far away, behind the word mountains, far from the countries
+        Vokalia and Consonantia, there live the blind texts.
+      </p>
+
+      <div class="d-flex gap-5 my-4">
+        <div>
+          <h2 class="fw-bold">99%</h2>
+          <small>Success rate</small>
+        </div>
+        <div>
+          <h2 class="fw-bold">20,391</h2>
+          <small>Happy Customers</small>
+        </div>
+      </div>
+
+      <ul class="list-unstyled">
+        <li>✅Far far away, behind the word mountains</li>
+        <li>✅ Separated they live in Bookmarksgrove</li>
+        <li>✅ Large language ocean</li>
+        <li>✅ Behind the word mountains</li>
+        <li>✅ Live the blind texts</li>
+      </ul>
+
+   <a href="contact.html" class="btn rounded-pill px-4 mt-3 contact-btn">
+  Contact us
+</a>
+    </div>
+
+  </div>
+</section>
+
+<section style="background:#efefef; padding:80px 10%;">
+
+<h2 style="text-align:center; margin-bottom:50px; font-family:serif;">Services</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+ 
+  <div style="background:#e8e8e8; width:480px; padding:30px; border-radius:6px;">
+    <h4>Web Development</h4>
+    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+  </div>
+
+  <div style="background:#e8e8e8; width:480px; padding:30px; border-radius:6px;">
+    <h4>Web Design</h4>
+    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+  </div>
+
+ 
+  <div style="background:#e8e8e8; width:480px; padding:30px; border-radius:6px;">
+    <h4>Graphic Design</h4>
+    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+  </div>
+
+  <div style="background:#e8e8e8; width:480px; padding:30px; border-radius:6px;">
+      <h4>Copywriting</h4>
+    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+  </div>
+
+</div>
+
+</section>
+
+<section class="testimonials">
+
+<h2>Testimonials</h2>
+
+<div class="test-container">
+
+  
+  <div class="test-card">
+    <p>
+      “Far far away, behind the word mountains, far from the countries
+      Vokalia and Consonantia, there live the blind texts.”
+    </p>
+
+    <div class="user">
+      <img src="men2.webp">
+      <div>
+        <h4>Carl Anderson</h4>
+        <small>Director at Google</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-card">
+    <p>
+      “Far far away, behind the word mountains, far from the countries
+      Vokalia and Consonantia, there live the blind texts.”
+    </p>
+
+    <div class="user">
+      <img src="men2.webp">
+      <div>
+        <h4>Drew Wood</h4>
+        <small>Director at Google</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-card">
+    <p>
+      “Far far away, behind the word mountains, far from the countries
+      Vokalia and Consonantia, there live the blind texts.”
+    </p>
+
+    <div class="user">
+      <img src="men2.webp">
+      <div>
+        <h4>Michelle</h4>
+        <small>Director at Google</small>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="test-card">
+    <p>
+      “Far far away, behind the word mountains, far from the countries
+      Vokalia and Consonantia, there live the blind texts.”
+    </p>
+
+    <div class="user">
+      <img src="men2.webp">
+      <div>
+        <h4>Carl Anderson</h4>
+        <small>Director at Google</small>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</section>
+<section class="cta">
+
+  <div class="cta-box">
+
+    <div>
+      <h2>Ready to get started?</h2>
+      <p>
+        Far far away, behind the word mountains, far from the countries
+        Vokalia and Consonantia, there live the blind texts.
+      </p>
+    </div>
+
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn1">Contact us</a>
+      <a href="#" class="btn2">Make a demo</a>
+    </div>
+
+  </div>
+
+</section>
+<footer class="footer">
+
+<div class="footer-top">
+
+  <div>
+    <h3>About Colorlib</h3>
+    <p>
+      Far far away, behind the word mountains, far from the countries
+      Vokalia and Consonantia, there live the blind texts.
+    </p>
+  </div>
+
+  <div>
+    <h3>Pages</h3>
+    <p>Blog</p>
+    <p>About</p>
+    <p>Contact</p>
+  </div>
+
+  <div>
+    <h3>Resources</h3>
+    <p>Blog</p>
+    <p>About</p>
+    <p>Contact</p>
+  </div>
+
+  <div>
+    <h3>Contact</h3>
+    <p>info@Colorlib</p>
+    <p>+1 222 212 3819</p>
+    <p>43 Raymouth Rd. Baltemoer, London 3910</p>
+  </div>
+
+</div>
+
+<hr>
+
+<div class="footer-bottom">
+  <p>Copyright ©2026 All rights reserved | This template is made with ❤️ by Colorlib</p>
+  <div>Terms • Privacy</div>
+</div>
+
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
